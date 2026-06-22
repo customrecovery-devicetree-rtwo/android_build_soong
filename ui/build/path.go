@@ -154,7 +154,9 @@ func SetupPath(ctx Context, config Config) {
 	// listener channel for the log entries here.
 	entries, err := paths.LogListener(ctx.Context, interposer+"_log")
 	if err != nil {
-		ctx.Fatalln("Failed to listen for path logs:", err)
+		ctx.Printf("Failed to listen for path logs: %v; falling back to lite PATH setup", err)
+		SetupLitePath(ctx, config, "")
+		return
 	}
 
 	// Loop over all log entry listener channels to validate usage of only
